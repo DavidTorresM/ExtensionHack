@@ -1,0 +1,52 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007acc"/>
+      <stop offset="100%" style="stop-color:#005a9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#bg)" rx="16"/>
+  
+  <!-- Main form document -->
+  <rect x="20" y="20" width="60" height="80" fill="white" rx="4" stroke="#ddd" stroke-width="2"/>
+  
+  <!-- Form title -->
+  <rect x="26" y="28" width="40" height="4" fill="#007acc"/>
+  
+  <!-- Form fields -->
+  <rect x="26" y="38" width="48" height="4" fill="#007acc" opacity="0.7"/>
+  <rect x="26" y="46" width="36" height="4" fill="#007acc" opacity="0.7"/>
+  <rect x="26" y="54" width="42" height="4" fill="#007acc" opacity="0.7"/>
+  <rect x="26" y="62" width="30" height="4" fill="#007acc" opacity="0.7"/>
+  <rect x="26" y="70" width="38" height="4" fill="#007acc" opacity="0.7"/>
+  
+  <!-- Password field indicator -->
+  <circle cx="70" cy="64" r="2" fill="#666"/>
+  <circle cx="74" cy="64" r="2" fill="#666"/>
+  <circle cx="78" cy="64" r="2" fill="#666"/>
+  
+  <!-- Submit button -->
+  <rect x="26" y="82" width="20" height="8" fill="#28a745" rx="2"/>
+  <text x="31" y="88" font-family="Arial" font-size="6" fill="white" font-weight="bold">GO</text>
+  
+  <!-- Security shield -->
+  <path d="M90 25 L110 25 L110 50 L100 60 L90 50 Z" fill="#ff6b35"/>
+  <rect x="95" y="35" width="10" height="8" fill="white" rx="2"/>
+  <path d="M96 35 V32 A4 4 0 0 1 104 35" fill="none" stroke="white" stroke-width="2"/>
+  
+  <!-- Terminal window -->
+  <rect x="85" y="70" width="35" height="25" fill="#1e1e1e" rx="3"/>
+  <rect x="85" y="70" width="35" height="6" fill="#333" rx="3"/>
+  <circle cx="89" cy="73" r="1.5" fill="#ff5f57"/>
+  <circle cx="93" cy="73" r="1.5" fill="#ffbd2e"/>
+  <circle cx="97" cy="73" r="1.5" fill="#28ca42"/>
+  
+  <!-- Terminal text -->
+  <text x="88" y="84" font-family="monospace" font-size="4" fill="#00ff00">$&gt; hydra -L</text>
+  <text x="88" y="90" font-family="monospace" font-size="4" fill="#00ff00">users.txt</text>
+  
+  <!-- Extraction arrows -->
+  <path d="M75 45 L85 40 L85 50 Z" fill="#ff6b35"/>
+  <path d="M75 65 L85 70 L85 60 Z" fill="#ff6b35"/>
+</svg>

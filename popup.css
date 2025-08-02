@@ -1,0 +1,173 @@
+body {
+    width: 450px;
+    min-height: 400px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.container {
+    padding: 15px;
+}
+
+h1 {
+    font-size: 18px;
+    margin: 0 0 15px 0;
+    color: #333;
+    text-align: center;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 15px 0 10px 0;
+    color: #333;
+}
+
+.section {
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #007acc;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #005a9e;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #666;
+}
+
+.forms-container {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    margin-bottom: 15px;
+}
+
+.form-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.form-item:hover {
+    background-color: #f8f9fa;
+}
+
+.form-item.selected {
+    background-color: #e3f2fd;
+    border-left: 3px solid #007acc;
+}
+
+.form-title {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.form-details {
+    font-size: 12px;
+    color: #666;
+}
+
+.form-fields {
+    margin-top: 5px;
+}
+
+.field-item {
+    display: inline-block;
+    background-color: #e9ecef;
+    padding: 2px 6px;
+    margin: 2px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.commands-section {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.command-templates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.template-btn {
+    padding: 6px 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.template-btn:hover {
+    background-color: #e9ecef;
+}
+
+.template-btn.active {
+    background-color: #007acc;
+    color: white;
+    border-color: #007acc;
+}
+
+.command-output {
+    margin-top: 10px;
+}
+
+#commandText {
+    width: 100%;
+    height: 120px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.no-forms {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.error {
+    color: #dc3545;
+}
+
+.success {
+    color: #28a745;
+}

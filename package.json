@@ -1,0 +1,27 @@
+{
+  "name": "form-parameter-extractor",
+  "version": "1.0.0",
+  "description": "Browser extension to extract form parameters and generate penetration testing commands",
+  "main": "popup.js",
+  "scripts": {
+    "build": "echo 'No build step required for browser extension'",
+    "test": "echo 'No tests configured'",
+    "package": "npm run package:chrome && npm run package:firefox",
+    "package:chrome": "zip -r form-extractor-chrome.zip . -x '*.git*' 'node_modules/*' 'manifest_firefox.json'",
+    "package:firefox": "cp manifest_firefox.json manifest.json && zip -r form-extractor-firefox.zip . -x '*.git*' 'node_modules/*' && git checkout -- manifest.json"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "firefox-addon",
+    "pentesting",
+    "security",
+    "forms",
+    "hydra",
+    "sqlmap"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

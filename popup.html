@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Form Parameter Extractor</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Form Parameter Extractor</h1>
+        
+        <div class="section">
+            <button id="extractBtn" class="btn btn-primary">Extract Forms</button>
+            <div id="status" class="status"></div>
+        </div>
+
+        <div id="formsContainer" class="forms-container">
+            <!-- Forms will be displayed here -->
+        </div>
+
+        <div id="commandsSection" class="commands-section" style="display: none;">
+            <h3>Generated Commands</h3>
+            <div class="command-templates">
+                <button class="template-btn" data-template="hydra">Hydra</button>
+                <button class="template-btn" data-template="curl">cURL</button>
+                <button class="template-btn" data-template="burp">Burp Suite</button>
+                <button class="template-btn" data-template="sqlmap">SQLMap</button>
+                <button class="template-btn" data-template="ffuf">FFUF</button>
+            </div>
+            <div id="commandOutput" class="command-output">
+                <textarea id="commandText" readonly></textarea>
+                <button id="copyBtn" class="btn btn-secondary">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

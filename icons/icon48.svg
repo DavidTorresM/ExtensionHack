@@ -1,0 +1,25 @@
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="48" height="48" fill="#007acc" rx="6"/>
+  
+  <!-- Form document -->
+  <rect x="8" y="8" width="24" height="28" fill="white" rx="2"/>
+  
+  <!-- Form fields -->
+  <rect x="12" y="14" width="16" height="2" fill="#007acc"/>
+  <rect x="12" y="18" width="12" height="2" fill="#007acc"/>
+  <rect x="12" y="22" width="14" height="2" fill="#007acc"/>
+  <rect x="12" y="26" width="10" height="2" fill="#007acc"/>
+  
+  <!-- Submit button -->
+  <rect x="12" y="30" width="8" height="3" fill="#28a745" rx="1"/>
+  
+  <!-- Security/penetration testing element -->
+  <circle cx="38" cy="12" r="6" fill="#ff6b35"/>
+  <rect x="35" y="14" width="6" height="4" fill="white" rx="1"/>
+  <path d="M36 14 V12 A2 2 0 0 1 40 14" fill="none" stroke="white" stroke-width="1"/>
+  
+  <!-- Terminal/command element -->
+  <rect x="34" y="32" width="12" height="8" fill="#333" rx="1"/>
+  <text x="36" y="38" font-family="monospace" font-size="4" fill="#00ff00">&gt;_</text>
+</svg>
