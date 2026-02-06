@@ -1,17 +1,88 @@
 // Popup script for Form Parameter Extractor
 document.addEventListener('DOMContentLoaded', function() {
     const extractBtn = document.getElementById('extractBtn');
+    const settingsBtn = document.getElementById('settingsBtn');
     const status = document.getElementById('status');
     const formsContainer = document.getElementById('formsContainer');
     const commandsSection = document.getElementById('commandsSection');
     const commandText = document.getElementById('commandText');
     const copyBtn = document.getElementById('copyBtn');
     const templateBtns = document.querySelectorAll('.template-btn');
+    
+    // Dictionary input elements
+    const usernameDict = document.getElementById('usernameDict');
+    const passwordDict = document.getElementById('passwordDict');
+    const directoryDict = document.getElementById('directoryDict');
+
+    // Check if all elements exist
+    if (!extractBtn || !settingsBtn || !usernameDict || !passwordDict || !directoryDict) {
+        console.error('Some popup elements are missing');
+        return;
+    }
 
     let currentForms = [];
     let selectedForm = null;
+    let settings = {};
 
-    // Extract forms from current page
+    // Load settings from storage
+    function loadSettings() {
+        const defaultSettings = {
+            defaultUsernameDict: 'usuarios.txt',
+            defaultPasswordDict: 'contraseñas.txt',
+            defaultDirectoryDict: '/usr/share/wordlists/dirb/common.txt',
+            hydraThreads: 4,
+            hydraFailString: 'Fallo',
+            hydraVerbose: false,
+            spiderExtensions: 'php,html,txt,js,css',
+            spiderThreads: 10,
+            outputFiles: true,
+            autoExtract: true,
+            showNotifications: true,
+            darkMode: false
+        };
+
+        try {
+            chrome.storage.sync.get(defaultSettings, function(items) {
+                if (chrome.runtime.lastError) {
+                    console.error('Storage error:', chrome.runtime.lastError);
+                    settings = defaultSettings;
+                } else {
+                    settings = items;
+                }
+                
+                // Update dictionary inputs with saved values
+                usernameDict.value = settings.defaultUsernameDict;
+                passwordDict.value = settings.defaultPasswordDict;
+                directoryDict.value = settings.defaultDirectoryDict;
+                
+                // Auto-extract if enabled
+                if (settings.autoExtract) {
+                    setTimeout(() => {
+                        extractBtn.click();
+                    }, 100);
+                }
+            });
+        } catch (error) {
+            console.error('Failed to load settings:', error);
+            settings = defaultSettings;
+            
+            // Set default values
+            usernameDict.value = settings.defaultUsernameDict;
+            passwordDict.value = settings.defaultPasswordDict;
+            directoryDict.value = settings.defaultDirectoryDict;
+        }
+    }
+
+    // Settings button handler
+    settingsBtn.addEventListener('click', function() {
+        try {
+            chrome.runtime.openOptionsPage();
+        } catch (error) {
+            console.error('Error opening options page:', error);
+            // Fallback: try to open in new tab
+            chrome.tabs.create({url: 'options.html'});
+        }
+    });
     extractBtn.addEventListener('click', function() {
         status.textContent = 'Extracting forms...';
         status.className = 'status';
@@ -90,7 +161,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Template button handlers
     templateBtns.forEach(btn => {
         btn.addEventListener('click', function() {
-            if (!selectedForm) {
+            const template = this.dataset.template;
+            
+            // Check if form is required for this tool
+            if (!selectedForm && !isSpideringTool(template)) {
                 alert('Please select a form first');
                 return;
             }
@@ -101,7 +175,6 @@ document.addEventListener('DOMContentLoaded', function() {
             // Add active class to clicked button
             this.classList.add('active');
             
-            const template = this.dataset.template;
             generateCommand(template);
         });
     });
@@ -113,18 +186,40 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const originalText = copyBtn.textContent;
         copyBtn.textContent = 'Copied!';
+        
+        // Show notification if enabled
+        if (settings.showNotifications) {
+            status.textContent = 'Command copied to clipboard!';
+            status.className = 'status success';
+            setTimeout(() => {
+                status.textContent = '';
+                status.className = 'status';
+            }, 2000);
+        }
+        
         setTimeout(() => {
             copyBtn.textContent = originalText;
         }, 1000);
     });
 
+    // Dictionary input change handlers
+    [usernameDict, passwordDict, directoryDict].forEach(input => {
+        input.addEventListener('input', function() {
+            // Regenerate command if there's an active template
+            const activeBtn = document.querySelector('.template-btn.active');
+            if (activeBtn) {
+                generateCommand(activeBtn.dataset.template);
+            }
+        });
+    });
+
     // Generate command based on template
     function generateCommand(template) {
-        if (!selectedForm) return;
+        if (!selectedForm && !isSpideringTool(template)) return;
 
-        const url = new URL(selectedForm.action);
+        const url = selectedForm ? new URL(selectedForm.action) : new URL(window.location.href);
         const hostname = url.hostname;
-        const path = url.pathname;
+        const baseUrl = `${url.protocol}//${url.hostname}${url.port ? ':' + url.port : ''}`;
         
         let command = '';
         
@@ -144,15 +239,42 @@ document.addEventListener('DOMContentLoaded', function() {
             case 'ffuf':
                 command = generateFfufCommand();
                 break;
+            // New spidering tools
+            case 'dirb':
+                command = generateDirbCommand(baseUrl);
+                break;
+            case 'gobuster':
+                command = generateGobusterCommand(baseUrl);
+                break;
+            case 'dirsearch':
+                command = generateDirsearchCommand(baseUrl);
+                break;
+            case 'feroxbuster':
+                command = generateFeroxbusterCommand(baseUrl);
+                break;
+            case 'wfuzz':
+                command = generateWfuzzCommand(baseUrl);
+                break;
         }
         
         commandText.value = command;
+    }
+
+    // Check if tool is a spidering tool (doesn't need form)
+    function isSpideringTool(template) {
+        return ['dirb', 'gobuster', 'dirsearch', 'feroxbuster', 'wfuzz'].includes(template);
     }
 
     function generateHydraCommand() {
         const url = new URL(selectedForm.action);
         const hostname = url.hostname;
         const path = url.pathname;
+        
+        // Get dictionary values
+        const userList = usernameDict.value || settings.defaultUsernameDict;
+        const passList = passwordDict.value || settings.defaultPasswordDict;
+        const threads = settings.hydraThreads || 4;
+        const failString = settings.hydraFailString || 'Fallo';
         
         // Build form data string
         const formData = selectedForm.fields.map(field => {
@@ -165,7 +287,13 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }).join('&');
 
-        return `hydra -L usuarios.txt -P contraseñas.txt ${hostname} http-post-form "${path}:${formData}:Fallo" -t 4`;
+        let command = `hydra -L ${userList} -P ${passList} ${hostname} http-post-form "${path}:${formData}:${failString}" -t ${threads}`;
+        
+        if (settings.hydraVerbose) {
+            command += ' -V';
+        }
+        
+        return command;
     }
 
     function generateCurlCommand() {
@@ -236,6 +364,59 @@ Configure payloads for parameters that need fuzzing.`;
         }
     }
 
-    // Auto-extract forms when popup opens
-    extractBtn.click();
+    // New spidering tool functions
+    function generateDirbCommand(baseUrl) {
+        const dictPath = directoryDict.value || settings.defaultDirectoryDict;
+        let command = `dirb ${baseUrl} ${dictPath}`;
+        if (settings.outputFiles) {
+            command += ' -o dirb_results.txt';
+        }
+        return command;
+    }
+
+    function generateGobusterCommand(baseUrl) {
+        const dictPath = directoryDict.value || settings.defaultDirectoryDict;
+        const extensions = settings.spiderExtensions || 'php,html,txt,js,css';
+        const threads = settings.spiderThreads || 10;
+        
+        let command = `gobuster dir -u ${baseUrl} -w ${dictPath} -x ${extensions} -t ${threads}`;
+        if (settings.outputFiles) {
+            command += ' -o gobuster_results.txt';
+        }
+        return command;
+    }
+
+    function generateDirsearchCommand(baseUrl) {
+        const dictPath = directoryDict.value || settings.defaultDirectoryDict;
+        const extensions = settings.spiderExtensions || 'php,html,txt,js,css';
+        const threads = settings.spiderThreads || 10;
+        
+        let command = `dirsearch -u ${baseUrl} -w ${dictPath} -e ${extensions} -t ${threads} --format=simple`;
+        if (settings.outputFiles) {
+            command += ' -o dirsearch_results.txt';
+        }
+        return command;
+    }
+
+    function generateFeroxbusterCommand(baseUrl) {
+        const dictPath = directoryDict.value || settings.defaultDirectoryDict;
+        const extensions = settings.spiderExtensions || 'php,html,txt,js,css';
+        const threads = settings.spiderThreads || 10;
+        
+        let command = `feroxbuster -u ${baseUrl} -w ${dictPath} -x ${extensions} -t ${threads}`;
+        if (settings.outputFiles) {
+            command += ' -o feroxbuster_results.txt';
+        }
+        return command;
+    }
+
+    function generateWfuzzCommand(baseUrl) {
+        const dictPath = directoryDict.value || settings.defaultDirectoryDict;
+        const threads = settings.spiderThreads || 10;
+        
+        return `wfuzz -c -z file,${dictPath} --hc 404 -t ${threads} ${baseUrl}/FUZZ`;
+    }
+
+    // Load initial settings and auto-extract forms when popup opens
+    loadSettings();
 });

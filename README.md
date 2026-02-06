@@ -12,6 +12,8 @@ A browser extension for Chrome and Firefox that extracts form parameters from we
   - Burp Suite (payload configuration)
   - SQLMap (SQL injection testing)
   - FFUF (web fuzzing)
+- **Web Spidering Tools**: Generate commands for website crawling and directory discovery
+- **Dictionary Selection**: Choose custom wordlists for brute force attacks
 - **Clipboard Integration**: Copy generated commands directly to clipboard
 - **Cross-Browser Support**: Works on both Chrome and Firefox
 
@@ -37,7 +39,9 @@ A browser extension for Chrome and Firefox that extracts form parameters from we
 3. Click "Extract Forms" to scan the current page
 4. Select a form from the list
 5. Choose a command template (Hydra, cURL, etc.)
-6. Copy the generated command to your clipboard
+6. **Configure dictionaries**: Select custom wordlists for brute force attacks
+7. **Generate spidering commands**: Get tools for website crawling and discovery
+8. Copy the generated command to your clipboard
 
 ## Example
 
@@ -55,13 +59,43 @@ The extension will generate commands like:
 hydra -L usuarios.txt -P contraseñas.txt example.com http-post-form "/login.php:username=^USER^&password=^PASS^:Fallo" -t 4
 ```
 
+## Spidering Examples
+
+For website discovery and enumeration:
+```bash
+# Dirb - Directory brute forcing
+dirb http://example.com /usr/share/dirb/wordlists/common.txt
+
+# Gobuster - Fast directory enumeration
+gobuster dir -u http://example.com -w /usr/share/wordlists/dirb/common.txt
+
+# Dirsearch - Advanced web scanner
+dirsearch -u http://example.com -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+
+# Feroxbuster - Recursive content discovery
+feroxbuster -u http://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt
+```
+
 ## Command Templates
 
-- **Hydra**: HTTP form brute force attacks
+- **Hydra**: HTTP form brute force attacks with customizable dictionaries
 - **cURL**: Direct HTTP requests for testing
 - **Burp Suite**: Payload configuration for manual testing
 - **SQLMap**: SQL injection vulnerability scanning
 - **FFUF**: Web application fuzzing
+- **Web Spidering Tools**:
+  - **Dirb**: Directory and file brute forcing
+  - **Gobuster**: Fast directory/file enumeration
+  - **Dirsearch**: Advanced web path scanner
+  - **Feroxbuster**: Fast content discovery tool
+
+## Dictionary Configuration
+
+The extension allows you to specify custom wordlists for different attack types:
+- **Username lists**: Common usernames, custom user files
+- **Password lists**: rockyou.txt, custom password dictionaries
+- **Directory lists**: Common web directories, technology-specific paths
+- **File extension lists**: Based on detected technologies
 
 ## Security Notice
 
@@ -73,8 +107,14 @@ The extension consists of:
 - `manifest.json` - Chrome extension manifest (v3)
 - `manifest_firefox.json` - Firefox extension manifest (v2)
 - `content.js` - Content script for form extraction
-- `popup.html/css/js` - Extension popup interface
-- `background.js` - Background script for additional functionality
+- `popup.html/css/js` - Extension popup interface with dictionary selection
+- `background.js` - Background script for clipboard and spidering tools
+
+### New Features Implementation
+- **Dictionary Management**: UI components for selecting custom wordlists
+- **Spidering Tools**: Template generators for Dirb, Gobuster, Dirsearch, Feroxbuster
+- **Enhanced Clipboard**: One-click copying for all generated commands
+- **Tool Detection**: Automatic detection of available tools on target system
 
 ## Contributing
 

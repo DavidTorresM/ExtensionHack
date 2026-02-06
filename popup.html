@@ -11,6 +11,7 @@
         
         <div class="section">
             <button id="extractBtn" class="btn btn-primary">Extract Forms</button>
+            <button id="settingsBtn" class="btn btn-settings">⚙️ Settings</button>
             <div id="status" class="status"></div>
         </div>
 
@@ -20,13 +21,47 @@
 
         <div id="commandsSection" class="commands-section" style="display: none;">
             <h3>Generated Commands</h3>
-            <div class="command-templates">
-                <button class="template-btn" data-template="hydra">Hydra</button>
-                <button class="template-btn" data-template="curl">cURL</button>
-                <button class="template-btn" data-template="burp">Burp Suite</button>
-                <button class="template-btn" data-template="sqlmap">SQLMap</button>
-                <button class="template-btn" data-template="ffuf">FFUF</button>
+            
+            <!-- Dictionary Selection -->
+            <div class="dictionary-section">
+                <h4>Dictionary Configuration</h4>
+                <div class="dictionary-inputs">
+                    <div class="input-group">
+                        <label for="usernameDict">Username List:</label>
+                        <input type="text" id="usernameDict" placeholder="usuarios.txt" value="usuarios.txt">
+                    </div>
+                    <div class="input-group">
+                        <label for="passwordDict">Password List:</label>
+                        <input type="text" id="passwordDict" placeholder="contraseñas.txt" value="contraseñas.txt">
+                    </div>
+                    <div class="input-group">
+                        <label for="directoryDict">Directory List:</label>
+                        <input type="text" id="directoryDict" placeholder="/usr/share/wordlists/dirb/common.txt" value="/usr/share/wordlists/dirb/common.txt">
+                    </div>
+                </div>
             </div>
+
+            <!-- Command Templates -->
+            <div class="command-templates">
+                <h4>Form Attack Tools</h4>
+                <div class="template-group">
+                    <button class="template-btn" data-template="hydra">Hydra</button>
+                    <button class="template-btn" data-template="curl">cURL</button>
+                    <button class="template-btn" data-template="burp">Burp Suite</button>
+                    <button class="template-btn" data-template="sqlmap">SQLMap</button>
+                    <button class="template-btn" data-template="ffuf">FFUF</button>
+                </div>
+                
+                <h4>Web Spidering Tools</h4>
+                <div class="template-group">
+                    <button class="template-btn" data-template="dirb">Dirb</button>
+                    <button class="template-btn" data-template="gobuster">Gobuster</button>
+                    <button class="template-btn" data-template="dirsearch">Dirsearch</button>
+                    <button class="template-btn" data-template="feroxbuster">Feroxbuster</button>
+                    <button class="template-btn" data-template="wfuzz">Wfuzz</button>
+                </div>
+            </div>
+            
             <div id="commandOutput" class="command-output">
                 <textarea id="commandText" readonly></textarea>
                 <button id="copyBtn" class="btn btn-secondary">Copy to Clipboard</button>

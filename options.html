@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Form Parameter Extractor - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Form Parameter Extractor - Configuration</h1>
+            <p>Configure default settings and preferences for the extension</p>
+        </header>
+
+        <div class="settings-section">
+            <h2>Dictionary Paths</h2>
+            <div class="setting-group">
+                <label for="defaultUsernameDict">Default Username Dictionary:</label>
+                <input type="text" id="defaultUsernameDict" placeholder="/usr/share/wordlists/seclists/Usernames/top-usernames-shortlist.txt">
+                <small>Path to your preferred username wordlist</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="defaultPasswordDict">Default Password Dictionary:</label>
+                <input type="text" id="defaultPasswordDict" placeholder="/usr/share/wordlists/rockyou.txt">
+                <small>Path to your preferred password wordlist</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="defaultDirectoryDict">Default Directory Dictionary:</label>
+                <input type="text" id="defaultDirectoryDict" placeholder="/usr/share/wordlists/dirb/common.txt">
+                <small>Path to your preferred directory wordlist</small>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>Hydra Configuration</h2>
+            <div class="setting-group">
+                <label for="hydraThreads">Default Threads:</label>
+                <input type="number" id="hydraThreads" min="1" max="64" value="4">
+                <small>Number of parallel threads for Hydra attacks (1-64)</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="hydraFailString">Failure String:</label>
+                <input type="text" id="hydraFailString" placeholder="Fallo" value="Fallo">
+                <small>String that indicates login failure</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="hydraVerbose">Verbose Output:</label>
+                <input type="checkbox" id="hydraVerbose">
+                <small>Enable verbose output for Hydra commands</small>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>Spidering Tools Configuration</h2>
+            <div class="setting-group">
+                <label for="spiderExtensions">File Extensions:</label>
+                <input type="text" id="spiderExtensions" placeholder="php,html,txt,js,css,asp,aspx,jsp" value="php,html,txt,js,css">
+                <small>Comma-separated list of file extensions to search for</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="spiderThreads">Spider Threads:</label>
+                <input type="number" id="spiderThreads" min="1" max="100" value="10">
+                <small>Number of threads for directory/file enumeration tools</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="outputFiles">Generate Output Files:</label>
+                <input type="checkbox" id="outputFiles" checked>
+                <small>Include output file parameters in generated commands</small>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>General Settings</h2>
+            <div class="setting-group">
+                <label for="autoExtract">Auto-extract forms on page load:</label>
+                <input type="checkbox" id="autoExtract" checked>
+                <small>Automatically scan for forms when opening the extension popup</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="showNotifications">Show notifications:</label>
+                <input type="checkbox" id="showNotifications" checked>
+                <small>Display notifications when commands are copied to clipboard</small>
+            </div>
+
+            <div class="setting-group">
+                <label for="darkMode">Dark mode:</label>
+                <input type="checkbox" id="darkMode">
+                <small>Enable dark theme for the extension interface</small>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>Preset Configurations</h2>
+            <div class="preset-buttons">
+                <button class="preset-btn" data-preset="kali">Kali Linux</button>
+                <button class="preset-btn" data-preset="parrot">Parrot OS</button>
+                <button class="preset-btn" data-preset="custom">Custom Paths</button>
+            </div>
+            <small>Load predefined configurations for common penetration testing distributions</small>
+        </div>
+
+        <div class="actions">
+            <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+            <button id="resetSettings" class="btn btn-secondary">Reset to Defaults</button>
+            <button id="exportSettings" class="btn btn-tertiary">Export Config</button>
+            <button id="importSettings" class="btn btn-tertiary">Import Config</button>
+        </div>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
